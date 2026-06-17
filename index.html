@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNI-CLONE | LifeWear</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">จัดส่งฟรีเมื่อซื้อครบ 1,500 บาท</div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">UNI<span>CLONE</span></a>
+            </div>
+            
+            <ul class="main-menu">
+                <li class="has-mega"><a href="#">WOMEN</a>
+                    <div class="mega-menu">
+                        <div class="mega-container">
+                            <div class="mega-col">
+                                <h3>หมวดหมู่เสื้อผ้า</h3>
+                                <a href="#" onclick="filterBy('women')">ดูสินค้าผู้หญิงทั้งหมด</a>
+                                <a href="#">เสื้อนอก & เสื้อหนาว</a>
+                                <a href="#">เสื้อยืด & เสื้อเชิ้ต</a>
+                                <a href="#">กางเกง & กระโปรง</a>
+                            </div>
+                            <div class="mega-col">
+                                <h3>คอลเลกชันพิเศษ</h3>
+                                <a href="#">UT: Graphic Tees</a>
+                                <a href="#">Linen Collection</a>
+                                <a href="#">Airism Technology</a>
+                            </div>
+                            <div class="mega-col featured">
+                                <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400" alt="Women">
+                                <p>คอลเลกชันฤดูใบไม้ผลิใหม่ล่าสุด</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="has-mega"><a href="#">MEN</a>
+                    <div class="mega-menu">
+                        <div class="mega-container">
+                            <div class="mega-col">
+                                <h3>หมวดหมู่เสื้อผ้า</h3>
+                                <a href="#" onclick="filterBy('men')">ดูสินค้าผู้ชายทั้งหมด</a>
+                                <a href="#">เสื้อเชิ้ตทำงาน</a>
+                                <a href="#">กางเกงยีนส์</a>
+                                <a href="#">ชุดกีฬา</a>
+                            </div>
+                            <div class="mega-col featured">
+                                <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=400" alt="Men">
+                                <p>LifeWear สำหรับผู้ชายสมัยใหม่</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-wrap"><input type="text" placeholder="ค้นหาด้วยรหัสสินค้า..."><i class="fa-solid fa-magnifying-glass"></i></div>
+                <i class="fa-regular fa-user"></i>
+                <div class="cart-trigger" id="cartToggle">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-image">
+            <div class="hero-text">
+                <h2>MODERN ESSENTIALS</h2>
+                <p>เรียบง่าย แต่เหนือระดับ ด้วยวัสดุคุณภาพสูง</p>
+                <button class="btn-shop">ซื้อเลย</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <main class="content-wrapper">
+        <div class="section-header">
+            <h2 id="category-name">สินค้าแนะนำ</h2>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <!-- สินค้าจะถูกเรนเดอร์โดย JS -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-title">
+            <h3>ตะกร้าสินค้าของคุณ (<span id="cartCount">0</span>)</h3>
+            <i class="fa-solid fa-xmark" id="closeCart"></i>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <!-- สินค้าในตะกร้า -->
+        </div>
+        <div class="cart-footer">
+            <div class="subtotal">ยอดรวม: <span id="cartTotal">0</span> บาท</div>
+            <button class="btn-checkout" onclick="openCheckout()">ไปที่หน้าชำระเงิน</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-box">
+            <h2>ชำระเงิน</h2>
+            <div id="checkoutItems"></div>
+            <hr>
+            <div class="final-price">ยอดที่ต้องชำระ: <span id="finalPrice">0</span> บาท</div>
+            <button class="btn-confirm" onclick="confirmOrder()">ยืนยันการสั่งซื้อ</button>
+            <button class="btn-cancel" onclick="closeCheckout()">ยกเลิก</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
